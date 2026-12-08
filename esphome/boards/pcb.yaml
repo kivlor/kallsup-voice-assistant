@@ -1,0 +1,158 @@
+substitutions:
+  audio: esp_afe
+  custom_button_entity: light.living_room
+
+  # No pull-up on SD, so it has to be driven push-pull
+  amp_sd_open_drain: "false"
+
+  led_red_pin: GPIO17
+  led_green_pin: GPIO18
+  led_blue_pin: GPIO21
+  play_pause_pin: GPIO16
+  custom_button_pin: GPIO15
+  chg_pin: GPIO47
+  pgood_pin: GPIO48
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+    # Stops WiFi dropping out on pause/skip
+    sdkconfig_options:
+      CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM: "128"
+      CONFIG_LWIP_TCP_WND_DEFAULT: "32768"
+      CONFIG_LWIP_TCP_RECVMBOX_SIZE: "32"
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+packages:
+  common: !include ../common/speaker.yaml
+  audio: !include ../audio/${audio}.yaml
+
+output:
+  - platform: ledc
+    id: led_r
+    pin: ${led_red_pin}
+    inverted: true
+    frequency: 4000Hz
+  - platform: ledc
+    id: led_g
+    pin: ${led_green_pin}
+    inverted: true
+    frequency: 4000Hz
+  - platform: ledc
+    id: led_b
+    pin: ${led_blue_pin}
+    inverted: true
+    frequency: 4000Hz
+
+light:
+  - platform: rgb
+    id: status_led
+    name: Status LED
+    red: led_r
+    green: led_g
+    blue: led_b
+    restore_mode: ALWAYS_OFF
+    default_transition_length: 0s
+
+script:
+  - id: !extend on_listening
+    then:
+      - light.turn_on:
+          id: status_led
+          red: 100%
+          green: 100%
+          blue: 100%
+          brightness: 100%
+          transition_length: 0s
+  - id: !extend on_idle
+    then:
+      - light.turn_off:
+          id: status_led
+          transition_length: 0.5s
+
+binary_sensor:
+  - platform: gpio
+    id: play_pause_button
+    name: Play Pause Button
+    pin:
+      number: ${play_pause_pin}
+      inverted: true
+      mode:
+        input: true
+    filters:
+      - delayed_on: 20ms
+      - delayed_off: 20ms
+    on_press:
+      - media_player.toggle: kallsup_player
+
+  - platform: gpio
+    id: custom_button
+    name: Custom Button
+    pin:
+      number: ${custom_button_pin}
+      inverted: true
+      mode:
+        input: true
+    filters:
+      - delayed_on: 20ms
+      - delayed_off: 20ms
+    on_multi_click:
+      - timing:
+          - ON for at most 0.5s
+          - OFF for at most 0.3s
+          - ON for at most 0.5s
+          - OFF for at least 0.2s
+        then:
+          - homeassistant.event:
+              event: esphome.kallsup_pcb_button
+              data:
+                button: sw1
+                click: double
+      - timing:
+          - ON for at least 0.8s
+        then:
+          - homeassistant.event:
+              event: esphome.kallsup_pcb_button
+              data:
+                button: sw1
+                click: long
+      - timing:
+          - ON for at most 0.5s
+          - OFF for at least 0.3s
+        then:
+          - homeassistant.action:
+              action: homeassistant.toggle
+              data:
+                entity_id: ${custom_button_entity}
+          - homeassistant.event:
+              event: esphome.kallsup_pcb_button
+              data:
+                button: sw1
+                click: single
+
+  - platform: gpio
+    name: Battery Charging
+    device_class: battery_charging
+    pin:
+      number: ${chg_pin}
+      inverted: true
+      mode:
+        input: true
+    filters:
+      - delayed_on_off: 500ms
+
+  - platform: gpio
+    name: USB Power
+    device_class: plug
+    pin:
+      number: ${pgood_pin}
+      inverted: true
+      mode:
+        input: true
+    filters:
+      - delayed_on_off: 500ms

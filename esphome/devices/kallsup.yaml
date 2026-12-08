@@ -1,0 +1,9 @@
+substitutions:
+  name: kallsup
+  friendly_name: Kallsup
+  # speaker_only | raw_mic | esp_aec | esp_afe
+  audio: esp_afe
+
+packages:
+  # supermini | waveshare | xiao | pcb
+  board: !include ../boards/xiao.yaml

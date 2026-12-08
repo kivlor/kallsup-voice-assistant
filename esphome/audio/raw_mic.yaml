@@ -1,0 +1,2 @@
+packages:
+  voice: !include ../common/voice.yaml

@@ -1,0 +1,27 @@
+packages:
+  voice: !include ../common/voice.yaml
+
+external_components:
+  - source:
+      type: local
+      path: ../components
+    components: [esp_afe]
+
+esp_audio_stack:
+  processor_id: afe_processor
+  aec_reference: ring_buffer
+
+esp_afe:
+  id: afe_processor
+  type: sr
+  mode: low_cost
+  mic_num: 1
+  aec_enabled: true
+  aec_filter_length: 4
+  aec_nlp_level: aggressive
+  ns_enabled: true
+  agc_enabled: false
+  vad_enabled: false
+  se_enabled: false
+  task_core: 1
+  task_priority: 5

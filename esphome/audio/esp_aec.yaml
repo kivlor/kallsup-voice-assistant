@@ -1,0 +1,16 @@
+packages:
+  voice: !include ../common/voice.yaml
+
+external_components:
+  - source: github://n-IA-hane/esphome-audio-stack@v2026.7.0
+    components: [esp_aec]
+
+esp_audio_stack:
+  processor_id: aec_processor
+  aec_reference: ring_buffer
+
+esp_aec:
+  id: aec_processor
+  sample_rate: 16000
+  mode: sr_low_cost
+  filter_length: 4

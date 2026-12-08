@@ -1,0 +1,192 @@
+(footprint "LED_RGB_1212_NH-B1212RGBA-HF"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "NationStar NH-B1212RGBA-HF (C2874114), RGB common anode. Pads renumbered to match Device:LED_ARGB.")
+	(tags "LED RGB 1212 common anode NationStar")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -1.4 0)
+		(layer "F.SilkS")
+		(uuid "f1d584c8-f247-4b01-8852-ebee66d956a7")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(property "Value" "LED_RGB_1212_NH-B1212RGBA-HF"
+		(at 0 1.4 0)
+		(layer "F.Fab")
+		(uuid "6483d5c4-32d0-49fe-91f6-784bb09ea0c2")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7869089a-6436-468d-8e92-3bfe132eb31d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -0.615 -0.6)
+		(end 0.315 -0.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "04df61ec-3380-45f9-855f-254a77260f77")
+	)
+	(fp_line
+		(start 0.315 -0.6)
+		(end 0.615 -0.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "47d5ae81-7422-4f3e-bdf3-74e0d0df1089")
+	)
+	(fp_line
+		(start 0.615 -0.3)
+		(end 0.615 0.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "638b6e4c-6373-4b53-b44b-6f4fa6073e6f")
+	)
+	(fp_line
+		(start 0.615 0.6)
+		(end -0.615 0.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "727e5b1c-611e-41f8-8e1d-f805041dc823")
+	)
+	(fp_line
+		(start -0.615 0.6)
+		(end -0.615 -0.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a5d14663-db7c-4dce-a0e3-e6f06ce6d77c")
+	)
+	(fp_line
+		(start -0.65 -0.7)
+		(end 0.65 -0.7)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "00eb75e1-f564-445a-97a8-68d6b8787387")
+	)
+	(fp_line
+		(start -0.65 0.7)
+		(end 0.65 0.7)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ae9349df-0712-424f-9ff4-01a76f10f12d")
+	)
+	(fp_circle
+		(center 0.95 -0.7)
+		(end 1.03 -0.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.SilkS")
+		(uuid "f0492381-519f-40d1-b9d6-9269bd74fbde")
+	)
+	(fp_line
+		(start -1.0 -0.85)
+		(end 1.0 -0.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "40d570b2-ffcf-4b5c-b358-220e7d87e103")
+	)
+	(fp_line
+		(start 1.0 -0.85)
+		(end 1.0 0.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "542afefe-f6e6-4eb5-8f04-12b4ee145cc6")
+	)
+	(fp_line
+		(start 1.0 0.85)
+		(end -1.0 0.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "706fcf38-c0dc-4e23-ade7-17783c581902")
+	)
+	(fp_line
+		(start -1.0 0.85)
+		(end -1.0 -0.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "01fc4dad-0a6b-42fa-acdf-8b1769c0f70c")
+	)
+	(pad "1" smd roundrect
+		(at 0.475 -0.3)
+		(size 0.55 0.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "66f5d3e6-b645-4784-830e-3501d50584f0")
+	)
+	(pad "2" smd roundrect
+		(at 0.475 0.3)
+		(size 0.55 0.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "afc7c69c-68cc-45e0-9135-fe3bcc6fa34a")
+	)
+	(pad "3" smd roundrect
+		(at -0.475 0.3)
+		(size 0.55 0.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "96222d81-bfac-4a6b-8ab4-a997ced5b376")
+	)
+	(pad "4" smd roundrect
+		(at -0.475 -0.3)
+		(size 0.55 0.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "7839aa26-3226-4e0d-ab0b-ed42855cf3ac")
+	)
+)

@@ -1,0 +1,184 @@
+substitutions:
+  api_key: !secret api_encryption_key
+  ota_password: !secret ota_password
+
+  amp_bclk_pin: GPIO5
+  amp_lrclk_pin: GPIO6
+  amp_dout_pin: GPIO7
+  amp_sd_pin: GPIO4
+  mic_bclk_pin: GPIO1
+  mic_lrclk_pin: GPIO2
+  mic_din_pin: GPIO3
+
+  amp_sd_open_drain: "true"
+  mic_channel: left
+  mic_gain: "16"
+
+  # Don't go below 256000
+  media_buffer_size: "400000"
+  media_format: MP3
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+external_components:
+  - source: github://n-IA-hane/esphome-audio-stack@v2026.7.0
+    components: [esp_audio_stack]
+
+esp_audio_stack:
+  id: audio_stack
+  sample_rate: 48000
+  output_sample_rate: 16000
+  bits_per_sample: 32
+  slot_bit_width: 32
+  rx_bus:
+    i2s_num: 0
+    i2s_bclk_pin: ${mic_bclk_pin}
+    i2s_lrclk_pin: ${mic_lrclk_pin}
+    i2s_din_pin: ${mic_din_pin}
+  tx_bus:
+    i2s_num: 1
+    i2s_bclk_pin: ${amp_bclk_pin}
+    i2s_lrclk_pin: ${amp_lrclk_pin}
+    i2s_dout_pin: ${amp_dout_pin}
+  rx_slot_mode: stereo
+  mic_channel: ${mic_channel}
+  num_channels: 2
+  speaker_channels: 2
+  task_core: 1
+
+logger:
+  level: INFO
+  hardware_uart: USB_SERIAL_JTAG
+
+api:
+  encryption:
+    key: ${api_key}
+
+ota:
+  - platform: esphome
+    password: ${ota_password}
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none
+  ap:
+    ssid: "${friendly_name} Setup"
+    password: !secret ap_password
+
+captive_portal:
+
+speaker:
+  - platform: esp_audio_stack
+    id: i2s_amp
+    esp_audio_stack_id: audio_stack
+    sample_rate: 48000
+    bits_per_sample: 16
+    num_channels: 2
+
+  - platform: mixer
+    id: mixer_out
+    output_speaker: i2s_amp
+    num_channels: 2
+    source_speakers:
+      - id: announcement_mix_in
+      - id: media_mix_in
+
+  - platform: resampler
+    id: announcement_in
+    output_speaker: announcement_mix_in
+
+  - platform: resampler
+    id: media_in
+    output_speaker: media_mix_in
+
+media_player:
+  - platform: speaker
+    id: kallsup_player
+    name: Media Player
+    announcement_pipeline:
+      speaker: announcement_in
+      format: FLAC
+      sample_rate: 48000
+      num_channels: 2
+    media_pipeline:
+      speaker: media_in
+      format: ${media_format}
+      sample_rate: 48000
+      num_channels: 2
+    buffer_size: ${media_buffer_size}
+    volume_min: 60%
+    volume_max: 100%
+    volume_initial: 50%
+    volume_increment: 5%
+
+switch:
+  - platform: gpio
+    id: amp_enable
+    internal: true
+    restore_mode: ALWAYS_OFF
+    pin:
+      number: ${amp_sd_pin}
+      mode:
+        output: true
+        open_drain: ${amp_sd_open_drain}
+
+script:
+  - id: on_listening
+    then:
+      - logger.log:
+          level: DEBUG
+          format: "Wake word detected"
+  - id: on_idle
+    then:
+      - logger.log:
+          level: DEBUG
+          format: "Voice assistant idle"
+  - id: amp_idle_off
+    mode: single
+    then:
+      - delay: 5s
+      - switch.turn_off: amp_enable
+
+interval:
+  - interval: 50ms
+    then:
+      - if:
+          condition:
+            speaker.is_playing: i2s_amp
+          then:
+            - script.stop: amp_idle_off
+            - switch.turn_on: amp_enable
+          else:
+            - if:
+                condition:
+                  and:
+                    - switch.is_on: amp_enable
+                    - not:
+                        script.is_running: amp_idle_off
+                then:
+                  - script.execute: amp_idle_off
+
+debug:
+  update_interval: 30s
+
+sensor:
+  - platform: debug
+    free:
+      name: Heap Free
+    psram:
+      name: PSRAM Free
+  - platform: wifi_signal
+    name: WiFi Signal
+    update_interval: 60s
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: WiFi IP
+
+button:
+  - platform: restart
+    name: Restart

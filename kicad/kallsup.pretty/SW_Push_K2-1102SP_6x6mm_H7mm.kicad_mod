@@ -1,0 +1,207 @@
+(footprint "SW_Push_K2-1102SP_6x6mm_H7mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "HRO K2-1102SP-G4SC-04 (C136668), 6x6 mm tactile, 7 mm")
+	(tags "tactile switch SPST 6x6 SMD K2-1102SP")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -4.2 0)
+		(layer "F.SilkS")
+		(uuid "344d4284-81b2-4901-8a42-d030e0b35dae")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SW_Push_K2-1102SP_6x6mm_H7mm"
+		(at 0 4.2 0)
+		(layer "F.Fab")
+		(uuid "45b31f56-b473-442a-b2f1-f58101160325")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "96663427-e8f2-43d1-b8b6-cdaa692fde9a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -3.0 -3.0)
+		(end 3.0 -3.0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3274a59e-3275-4c45-9440-9ced8eeb5966")
+	)
+	(fp_line
+		(start 3.0 -3.0)
+		(end 3.0 3.0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3e039513-1a64-4c77-9460-6bc50e365e67")
+	)
+	(fp_line
+		(start 3.0 3.0)
+		(end -3.0 3.0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0be02ff0-8d2e-45e2-9252-96879e690b1d")
+	)
+	(fp_line
+		(start -3.0 3.0)
+		(end -3.0 -3.0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "19543edf-b96e-4b81-9dcd-5f1a3649453d")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 1.7 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+		(uuid "7a67aac6-8f0c-491d-9550-0a525a722dd4")
+	)
+	(fp_line
+		(start -3.15 -3.15)
+		(end 3.15 -3.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c770849d-f695-4755-b865-9d8cdf561989")
+	)
+	(fp_line
+		(start 3.15 -3.15)
+		(end 3.15 3.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "62c1c1ab-1da3-4e6b-830b-f1d215638d1e")
+	)
+	(fp_line
+		(start 3.15 3.15)
+		(end -3.15 3.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c5121132-1ca1-4e29-bf76-5d7972136df8")
+	)
+	(fp_line
+		(start -3.15 3.15)
+		(end -3.15 -3.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "934f0e53-ea90-45ee-a623-1facca2a7048")
+	)
+	(fp_line
+		(start -5.875 -3.25)
+		(end 5.875 -3.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "14574c6e-4653-4e75-a97e-ba29b46bee7c")
+	)
+	(fp_line
+		(start 5.875 -3.25)
+		(end 5.875 3.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6e1e9806-16eb-4004-a945-378621c316d5")
+	)
+	(fp_line
+		(start 5.875 3.25)
+		(end -5.875 3.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d3f76eaf-8ce1-4656-af64-8ee3100994ea")
+	)
+	(fp_line
+		(start -5.875 3.25)
+		(end -5.875 -3.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "905f8ca8-5165-44e1-acc6-fbe20437ac15")
+	)
+	(pad "1" smd roundrect
+		(at -4.475 2.25)
+		(size 2.3 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "753317c7-a8ed-48a4-8551-88f544de63ff")
+	)
+	(pad "1" smd roundrect
+		(at 4.475 2.25)
+		(size 2.3 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "51db31a7-86d9-4c28-aa7b-2edc9be06f22")
+	)
+	(pad "2" smd roundrect
+		(at -4.475 -2.25)
+		(size 2.3 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "3258678d-78b9-4b0f-934c-c06d73943735")
+	)
+	(pad "2" smd roundrect
+		(at 4.475 -2.25)
+		(size 2.3 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "e8a29ce6-a4b0-4bfb-bb9e-86598dc68bcd")
+	)
+	(model "${KIPRJMOD}/kallsup.3dshapes/SW_Push_K2-1102SP_6x6mm_H7mm.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+)

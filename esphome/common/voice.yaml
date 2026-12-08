@@ -1,0 +1,120 @@
+api:
+  on_client_connected:
+    - script.stop: mww_idle_stop
+    - if:
+        condition:
+          not:
+            micro_wake_word.is_running:
+        then:
+          - micro_wake_word.start
+  on_client_disconnected:
+    - script.execute: mww_idle_stop
+
+microphone:
+  - platform: esp_audio_stack
+    id: mic
+    esp_audio_stack_id: audio_stack
+
+micro_wake_word:
+  id: mww
+  microphone:
+    microphone: mic
+    channels: 0
+    gain_factor: ${mic_gain}
+  models:
+    - model: okay_nabu
+      id: okay_nabu
+    - model:
+        type: local
+        path: ../wakeword/hey_kallsup.json
+      id: hey_kallsup
+      probability_cutoff: 98%
+  on_wake_word_detected:
+    - script.execute: on_listening
+    - voice_assistant.start:
+        wake_word: !lambda return wake_word;
+
+voice_assistant:
+  id: va
+  microphone:
+    microphone: mic
+    channels: 0
+    gain_factor: ${mic_gain}
+  media_player: kallsup_player
+  micro_wake_word: mww
+  noise_suppression_level: 2
+  auto_gain: 31dBFS
+  volume_multiplier: 2.0
+  on_start:
+    - mixer_speaker.apply_ducking:
+        id: media_mix_in
+        decibel_reduction: 20
+        duration: 0.3s
+  on_end:
+    - script.execute: on_idle
+    - mixer_speaker.apply_ducking:
+        id: media_mix_in
+        decibel_reduction: 0
+        duration: 1.0s
+    - if:
+        condition:
+          not:
+            micro_wake_word.is_running:
+        then:
+          - micro_wake_word.start
+  on_error:
+    - script.execute: on_idle
+    - logger.log:
+        format: "Voice assistant error: %s - %s"
+        args: ["code.c_str()", "message.c_str()"]
+    - if:
+        condition:
+          not:
+            micro_wake_word.is_running:
+        then:
+          - micro_wake_word.start
+
+script:
+  - id: mww_idle_stop
+    mode: restart
+    then:
+      - delay: 60s
+      - micro_wake_word.stop
+
+select:
+  - platform: template
+    id: wake_word_sensitivity
+    name: Wake Word Sensitivity
+    icon: mdi:account-voice
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    initial_option: Default
+    options:
+      - Default
+      - Moderately sensitive
+      - Very sensitive
+    on_value:
+      - lambda: |-
+          switch (i) {
+            case 0:
+              id(okay_nabu).set_probability_cutoff(247);
+              id(hey_kallsup).set_probability_cutoff(250);
+              break;
+            case 1:
+              id(okay_nabu).set_probability_cutoff(230);
+              id(hey_kallsup).set_probability_cutoff(245);
+              break;
+            case 2:
+              id(okay_nabu).set_probability_cutoff(204);
+              id(hey_kallsup).set_probability_cutoff(240);
+              break;
+          }
+
+number:
+  - platform: esp_audio_stack
+    esp_audio_stack_id: audio_stack
+    mic_gain:
+      name: Mic Gain
+      min_value: -12
+      max_value: 18

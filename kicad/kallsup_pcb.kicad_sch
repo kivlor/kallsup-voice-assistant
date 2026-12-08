@@ -1,0 +1,106 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "f081baa3-50fc-41f6-a6a0-1c4d12463250")
+	(paper "A4")
+	(lib_symbols)
+	(sheet
+		(at 86.36 21.59)
+		(size 57.15 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2d515561-ca99-4bcb-a9ba-67b4d729202f")
+		(property "Sheetname" "Main_Components"
+			(at 86.36 20.8784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Main_Components.kicad_sch"
+			(at 86.36 56.4646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "kallsup_pcb"
+				(path "/f081baa3-50fc-41f6-a6a0-1c4d12463250"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 20.32 21.59)
+		(size 58.42 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d59d8079-3c2c-4d48-8626-f29872ac6841")
+		(property "Sheetname" "Power_Delivery"
+			(at 20.32 20.8784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "Power_Delivery.kicad_sch"
+			(at 20.32 56.4646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "kallsup_pcb"
+				(path "/f081baa3-50fc-41f6-a6a0-1c4d12463250"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

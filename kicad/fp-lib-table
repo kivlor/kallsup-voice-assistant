@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "kallsup")(type "KiCad")(uri "${KIPRJMOD}/kallsup.pretty")(options "")(descr ""))
+)

@@ -1,0 +1,38 @@
+substitutions:
+  audio: esp_afe
+
+esp32:
+  board: seeed_xiao_esp32s3
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+packages:
+  common: !include ../common/speaker.yaml
+  audio: !include ../audio/${audio}.yaml
+
+output:
+  - platform: gpio
+    id: user_led_out
+    pin:
+      number: GPIO21
+      inverted: true
+
+light:
+  - platform: binary
+    id: status_led
+    name: Status LED
+    output: user_led_out
+    restore_mode: ALWAYS_OFF
+
+script:
+  - id: !extend on_listening
+    then:
+      - light.turn_on: status_led
+  - id: !extend on_idle
+    then:
+      - light.turn_off: status_led
