@@ -20,6 +20,9 @@ The PCB is made and assembled by [JLCPCB](https://jlcpcb.com), who sponsored thi
 
 **Buy separately:** the through hole socket that connects the mic board to the main board isn't assembled by JLCPCB. You'll need a **Samtec HLE-103-02-L-DV-PE-BE** (J5) and to solder it on yourself.
 
+> [!NOTE]
+> See [`docs/mic-cable-conversion.md`](docs/mic-cable-conversion.md) for an analysis of this mic board connection (including a latent `MIC_SCK` routing gap at J5 pin 1 present in the current gerbers) and a verified plan for replacing the board-to-board mating with a simple short cable.
+
 Snap the mic board off the panel, plug it into J5, then connect the Kallsup's original speaker (J2) and battery (J3).
 
 ### Flashing the PCB
